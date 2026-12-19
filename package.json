@@ -1,0 +1,23 @@
+{
+  "name": "guang-goal-checkin",
+  "version": "1.0.0",
+  "description": "逐光 · 通用目标打卡 — 倒计时/成长课程/分类词汇中心/网络课程/批注错题本",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-packager . 逐光目标打卡 --platform=win32 --arch=x64 --out=dist-exe --icon=build/icon.ico --overwrite",
+    "build:linux": "electron-packager . 逐光目标打卡 --platform=linux --arch=x64 --out=dist-linux --overwrite"
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-packager": "17.1.2"
+  },
+  "allowScripts": {
+    "electron@28.3.3": true
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  }
+}

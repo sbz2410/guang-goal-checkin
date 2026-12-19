@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">逐光目标打卡</string>
+    <string name="title_activity_main">逐光目标打卡</string>
+    <string name="package_name">com.guang.goalcheckin</string>
+    <string name="custom_url_scheme">com.guang.goalcheckin</string>
+</resources>

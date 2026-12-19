@@ -1,0 +1,6 @@
+{
+  "appId": "com.guang.goalcheckin",
+  "appName": "逐光目标打卡",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
