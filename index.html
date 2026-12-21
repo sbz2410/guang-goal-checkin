@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>逐光 · 目标打卡</title>
+<!-- version: v1.0.2 | 逐光版为主体 + 移动端安全区适配 -->
 <style>
 :root {
   /* 文字整体调柔，不再是刺眼的纯白 */
@@ -57,7 +58,7 @@ body {
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 26px clamp(20px, 5vw, 68px); gap: 16px; flex-wrap: wrap;
+  padding: calc(26px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 68px) 26px; gap: 16px; flex-wrap: wrap;
 }
 .brand { display: flex; align-items: center; gap: 13px; }
 .brand-mark {
@@ -81,7 +82,7 @@ body {
 
 .main {
   flex: 1; width: 100%; max-width: 980px; margin: 0 auto;
-  padding: 10px clamp(20px, 5vw, 40px) 110px;
+  padding: 10px clamp(20px, 5vw, 40px) calc(110px + env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; gap: 22px;
 }
 
@@ -225,7 +226,7 @@ body {
 .update-hint { font-size: 10px; color: var(--ink-dim); letter-spacing: .6px; text-shadow: var(--text-shade); }
 
 .toast {
-  position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px);
+  position: fixed; left: 50%; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px);
   background: rgba(16, 24, 38, .72); border: 1px solid var(--glass-line);
   color: #fff; padding: 11px 22px; border-radius: 999px; font-size: 12px;
   letter-spacing: 1px; opacity: 0; pointer-events: none; transition: .35s ease;
@@ -397,7 +398,7 @@ body {
 
 /* ---------- 底部切换按键 ---------- */
 .tabbar {
-  position: fixed; z-index: 20; left: 50%; bottom: 22px;
+  position: fixed; z-index: 20; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   display: flex; align-items: center; gap: 4px; padding: 6px;
   border-radius: 999px;
@@ -784,8 +785,8 @@ body {
   text-shadow: 0 1px 6px rgba(0, 0, 0, .8); pointer-events: none;
 }
 /* 与底部导航同排，落在正文底部留白区，不遮挡阅读内容 */
-.fab-exit { left: clamp(14px, 3vw, 30px); bottom: 24px; }
-.fab-pen  { right: clamp(14px, 3vw, 30px); bottom: 24px; }
+.fab-exit { left: clamp(14px, 3vw, 30px); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.fab-pen  { right: clamp(14px, 3vw, 30px); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 .fab-pen.on {
   color: #1a2233; border-color: transparent;
   background: linear-gradient(135deg, var(--accent), #f0a06d);
@@ -926,7 +927,7 @@ mark.note-mark:hover { background: rgba(246, 196, 119, .52); }
 .wrong-fix-msg.ok { color: var(--accent-2); }
 
 @media (max-width: 640px) {
-  .topbar { padding: 18px 18px 10px; }
+  .topbar { padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 10px; }
   .brand-text strong { font-size: 18px; }
   .date-chip, .day-chip { padding: 7px 11px; font-size: 11px; }
   .main { gap: 18px; }
@@ -944,7 +945,7 @@ mark.note-mark:hover { background: rgba(246, 196, 119, .52); }
   .footer { justify-content: center; text-align: center; }
   .update-hint { display: none; }
 
-  .tabbar { bottom: 14px; }
+  .tabbar { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .tab { padding: 9px 15px; font-size: 12px; gap: 5px; }
   .note-pop { flex-wrap: wrap; max-width: calc(100vw - 20px); }
   .note-pop-input { width: 100%; order: 3; }
@@ -961,7 +962,7 @@ mark.note-mark:hover { background: rgba(246, 196, 119, .52); }
   .detail-nav { grid-template-columns: 1fr; gap: 7px; }
   .fab { width: 50px; height: 50px; }
   .fab-ico { font-size: 21px; }
-  .fab-exit, .fab-pen { bottom: 16px; }
+  .fab-exit, .fab-pen { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .note-board-sum { font-size: 10px; }
   .note-group-preview { display: none; }
   .note-group-name { flex: 1; }
